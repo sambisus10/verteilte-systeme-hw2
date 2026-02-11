@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: hw2
+  labels:
+    app: poker-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: poker-backend
+  template:
+    metadata:
+      labels:
+        app: poker-backend
+    spec:
+      containers:
+        - name: backend
+          image: us-central1-docker.pkg.dev/PROJECT_ID/docker-repo/backend-hw2:latest
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          env:
+            - name: PORT
+              value: "8080"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532

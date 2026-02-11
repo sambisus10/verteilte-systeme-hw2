@@ -1,0 +1,32 @@
+# Flutter/Dart
+frontend/.dart_tool/
+frontend/.packages
+frontend/build/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/pubspec.lock
+
+# Go
+backend/temperature-converter
+*.exe
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.local
+*.env
+
+# Kubernetes generated
+k8s/*.generated.yaml
+
+# Test results
+*.log
+coverage/
